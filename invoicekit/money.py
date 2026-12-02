@@ -1,5 +1,5 @@
 """Currency normalization; amounts round to cents using half-up rounding."""
-from decimal import Decimal, ROUND_HALF_EVEN
+from decimal import Decimal, ROUND_HALF_UP
 
 
 def money(value: Decimal | str | int) -> Decimal:
@@ -9,4 +9,4 @@ def money(value: Decimal | str | int) -> Decimal:
     amount = Decimal(value)
     if not amount.is_finite():
         raise ValueError("amount must be finite")
-    return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_EVEN)
+    return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

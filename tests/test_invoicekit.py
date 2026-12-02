@@ -17,6 +17,11 @@ class InvoiceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             money("NaN")
 
+    def test_currency_half_cent_rounds_up(self):
+        self.assertEqual(money("1.005"), Decimal("1.01"))
+        self.assertEqual(money("2.345"), Decimal("2.35"))
+        self.assertEqual(money("-1.005"), Decimal("-1.01"))
+
     def test_lines(self):
         self.assertEqual(LineItem("Support", 3, "19.99").total, Decimal("59.97"))
         for quantity, price in [(0, "1"), (1, "-1")]:
