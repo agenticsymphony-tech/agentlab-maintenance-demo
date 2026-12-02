@@ -50,3 +50,8 @@ class InvoiceTests(unittest.TestCase):
         self.assertEqual(due_date(date(2026, 1, 3), 0), date(2026, 1, 3))
         with self.assertRaises(ValueError):
             due_date(date(2026, 1, 3), -1)
+
+    def test_terms_cross_month_end(self):
+        self.assertEqual(due_date(date(2026, 1, 31), 1), date(2026, 2, 1))
+        self.assertEqual(due_date(date(2026, 1, 15), 30), date(2026, 2, 14))
+        self.assertEqual(due_date(date(2026, 12, 31), 1), date(2027, 1, 1))
