@@ -45,6 +45,17 @@ class InvoiceTests(unittest.TestCase):
                                 ["Support", "2", "5.00", "10.00"]])
         self.assertEqual(len(list(csv.reader(io.StringIO(export_csv([]))))), 1)
 
+    def test_csv_quotes_special_descriptions(self):
+        output = export_csv([LineItem("Design, phase 1", 1, "10"),
+                             LineItem('Say "hi"\nnow', 1, "1")])
+        rows = list(csv.reader(io.StringIO(output)))
+        self.assertEqual(rows[1], ["Design, phase 1", "1", "10.00", "10.00"])
+        self.assertEqual(rows[2], ['Say "hi"\nnow', "1", "1.00", "1.00"])
+        self.assertTrue(output.startswith("description,quantity,unit_price,total\n"))
+        self.assertNotIn("\r\n", output)
+        self.assertIn("\nSupport,2,5.00,10.00\n",
+                      export_csv([LineItem("Support", 2, "5")]))
+
     def test_terms(self):
         self.assertEqual(due_date(date(2026, 1, 3), 7), date(2026, 1, 10))
         self.assertEqual(due_date(date(2026, 1, 3), 0), date(2026, 1, 3))
